@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> maybe vk!??</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="icon" href="logo.png" type="image/x-icon">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@300;400;500;700&display=swap"
+        rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #1B4D3E;
+            /* Deep Emerald */
+            --secondary-color: #C5A059;
+            /* Classic Gold */
+            --accent-color: #F8F9FA;
+            --text-color: #2C3E50;
+            --bg-color: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --shadow-sm: 0 4px 6px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 10px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Dark mode removed as requested */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: var(--bg-color);
+            background-image: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            color: var(--text-color);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Typefaces */
+        .quran-font {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: var(--nav-bg);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .nav-links a {
+            margin-left: 1.5rem;
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        /* Mobile Nav */
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--nav-bg);
+                padding: 1rem;
+                box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+                animation: slideDown 0.3s ease-out;
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-links a {
+                margin: 0.5rem;
+                display: block;
+                text-align: center;
+                background: white;
+                color: var(--primary-color);
+            }
+
+            /* Hamburger Position Fix */
+            .hamburger {
+                display: block;
+                margin-left: auto;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            header h1 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            padding: 8rem 1rem 4rem;
+            /* More padding top since logo is gone */
+            background: linear-gradient(135deg, #1B4D3E 0%, #0F2E23 100%);
+            color: white;
+            border-bottom-left-radius: 60px;
+            border-bottom-right-radius: 60px;
+            margin-bottom: 3rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(27, 77, 62, 0.2);
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C5A059' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Hero Text Styles */
+        header p.hero-text {
+            font-size: 1.8rem;
+            font-family: 'Amiri', serif;
+            color: #fff;
+            line-height: 2.2;
+            margin: 0 auto;
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        /* Removed Hero Image Styles */
+
+        .scroll-down {
+            margin-top: 3rem;
+            font-size: 2rem;
+            color: var(--secondary-color);
+            animation: bounce 2s infinite;
+        }
+
+        /* Sections */
+        section {
+            padding: 3rem 5%;
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Amiri', serif;
+            font-size: 2.8rem;
+            color: var(--primary-color);
+            display: inline-block;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            border-radius: 2px;
+        }
+
+        /* Cards Grid */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 2.5rem 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--secondary-color);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card-content {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: #888;
+            border-top: 1px solid #eee;
+            padding-top: 1rem;
+        }
+
+        .action-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-family: 'Tajawal', sans-serif;
+            transition: transform 0.2s;
+        }
+
+        .action-btn:hover {
+            transform: scale(1.1);
+        }
+
+        /* Modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 2000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .modal-active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 25px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            text-align: center;
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-active .modal-content {
+            transform: scale(1);
+        }
+
+        .modal-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .modal-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 1.5rem;
+            transition: background 0.3s, transform 0.2s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .modal-btn:hover {
+            background: #1b5e20;
+            transform: translateY(-2px);
+        }
+
+        /* FAQ Accordion */
+        .faq-item {
+            background: white;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            background: #fff;
+            transition: background 0.3s;
+        }
+
+        .faq-question:hover {
+            background: #fcfcfc;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            padding: 0 1.5rem;
+            background: #fafafa;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 1.5rem;
+            border-top: 1px solid #eee;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-icon {
+            transition: transform 0.3s;
+            color: var(--primary-color);
+        }
+
+        /* Loader */
+        .loader-wrapper {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s;
+        }
+
+        .loader {
+            font-family: 'Amiri', serif;
+            font-size: 2rem;
+            color: var(--primary-color);
+            animation: pulse 2s infinite;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #333;
+            color: white;
+            margin-top: 4rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-10px);
+            }
+
+            60% {
+                transform: translateY(-5px);
+            }
+        }
+
+        @keyframes pulse {
+            0% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            100% {
+                opacity: 0.5;
+                transform: scale(0.95);
+            }
+        }
+
+        /* Toggle Switch */
+        .theme-switch-wrapper {
+            display: inline-flex;
+            align-items: center;
+            margin-right: 15px;
+            vertical-align: middle;
+        }
+
+        .theme-switch {
+            display: inline-block;
+            height: 24px;
+            position: relative;
+            width: 46px;
+        }
+
+        .theme-switch input {
+            display: none;
+        }
+
+        .slider {
+            background-color: #ccc;
+            bottom: 0;
+            cursor: pointer;
+            left: 0;
+            position: absolute;
+            right: 0;
+            top: 0;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .slider:before {
+            background-color: #fff;
+            bottom: 3px;
+            content: "";
+            height: 18px;
+            left: 3px;
+            position: absolute;
+            transition: .4s;
+            width: 18px;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--primary-color);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(22px);
+        }
+
+        /* Prayer Times Removed - Styles Deleted */
+
+        /* Prayer Times Grid Styles Deleted */
+
+        /* Masbaha Redesign */
+        .masbaha-container {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 4rem 2rem;
+            border-radius: 40px;
+            margin-top: 2rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08);
+            /* Soft shadow */
+            position: relative;
+            background-image: radial-gradient(circle at center, rgba(197, 160, 89, 0.05) 0%, transparent 70%);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .masbaha-ring {
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            border: 8px solid var(--accent-color);
+            margin: 0 auto 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            box-shadow: inset 0 10px 20px rgba(0, 0, 0, 0.05);
+            background: white;
+            transition: border-color 0.3s;
+        }
+
+        .masbaha-ring:active {
+            border-color: var(--secondary-color);
+        }
+
+        .counter-display {
+            font-size: 5rem;
+            font-family: 'Amiri', serif;
+            color: var(--primary-color);
+            margin: 0;
+            line-height: 1;
+            font-weight: 700;
+        }
+
+        .masbaha-label {
+            font-size: 1.2rem;
+            color: #888;
+            margin-top: 10px;
+        }
+
+        .masbaha-btn {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 1rem 4rem;
+            border-radius: 50px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(27, 77, 62, 0.3);
+            transition: all 0.3s;
+            font-family: 'Amiri', serif;
+            margin: 0 10px;
+        }
+
+        .masbaha-btn:hover {
+            background: var(--secondary-color);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(197, 160, 89, 0.4);
+        }
+
+        .masbaha-btn:active {
+            transform: scale(0.98);
+        }
+
+        .masbaha-reset {
+            background: transparent;
+            color: #999;
+            border: 2px solid #eee;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-family: 'Tajawal', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .masbaha-reset:hover {
+            border-color: #ef5350;
+            color: #ef5350;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+
+            /* Nav Button Enhancements */
+            .nav-links a {
+                text-decoration: none;
+                color: var(--primary-color);
+                font-weight: 700;
+                font-size: 1.05rem;
+                padding: 0.6rem 1.2rem;
+                border-radius: 25px;
+                transition: all 0.3s ease;
+                position: relative;
+                border: 1px solid transparent;
+            }
+
+            .nav-links a:hover {
+                color: white;
+                background-color: var(--primary-color);
+                transform: translateY(-2px);
+                box-shadow: 0 4px 10px rgba(27, 77, 62, 0.2);
+            }
+
+            /* Nav Logo Fix */
+            nav .logo img {
+                height: 60px;
+                /* Bigger logo in nav */
+                vertical-align: middle;
+                transition: transform 0.3s;
+            }
+
+            nav .logo img:hover {
+                transform: scale(1.1);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Loading Screen -->
+    <div class="loader-wrapper" id="loader">
+        <div class="loader">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+    </div>
+
+    <!-- Welcome Modal -->
+    <div class="modal-overlay" id="welcomeModal">
+        <div class="modal-content">
+            <div class="modal-icon"></div>
+            <h2>السلام عليكم ورحمة الله وبركاته</h2>
+            <h3 style="margin-bottom: 1rem; color: #555;"></h3>
+            <div style="font-size: 1.1rem; line-height: 1.8; text-align: justify; margin-bottom: 20px;">
+                <p>أودّ القول بأن هذا الموقع ليس إلا فكرةً خطرت لي 
+                    ف وددت تنفيذها </p>
+                <p>لعلها تكون صدقةً جاريةً لي ولك ولجميع المسلمين.</p>
+                <p>أسأل الله أن ينفعكم بما فيه ولو بالقليل، وأن يجعله في ميزان حسناتنا جميعًا، وأن يكون هذا الموقع
+                    شاهدًا لنا لا علينا.</p>
+            </div>
+
+            <p class="quran-font" style="font-size: 1.2rem; color: var(--primary-color); margin-bottom: 20px;">
+                <strong>"لا تنسى اخواننا المستضعفين في سائر انحاء العالم من دعائك"</strong>
+            </p>
+            <button class="modal-btn" onclick="closeModal()">توكلت على الله</button>
+        </div>
+    </div>
+
+    <!-- Azkar Content Modal -->
+    <div class="modal-overlay" id="azkarModal">
+        <div class="modal-content">
+            <h2 id="azkarModalTitle" style="margin-bottom: 1rem; color: var(--primary-color);"></h2>
+            <div id="azkarModalContent" class="quran-font"
+                style="max-height: 60vh; overflow-y: auto; padding: 10px; text-align: right; white-space: pre-line; line-height: 2.2; font-size: 1.2rem;">
+                <!-- Content will be injected here -->
+            </div>
+            <button class="modal-btn" onclick="closeAzkarModal()">إغلاق</button>
+        </div>
+    </div>
+
+    <!-- Reset Confirmation Modal -->
+    <div class="modal-overlay" id="resetModal">
+        <div class="modal-content">
+            <h2 style="color: var(--primary-color); margin-bottom: 1rem;">تنبيه</h2>
+            <p class="quran-font" style="font-size: 1.2rem; text-align: center; margin-bottom: 2rem;">
+                هل أنت متأكد من رغبتك في تصفير العداد؟
+            </p>
+            <div style="display: flex; justify-content: center; gap: 1rem;">
+                <button class="modal-btn" onclick="confirmReset()" style="background-color: #d32f2f;">نعم،
+                    تصفير</button>
+                <button class="modal-btn" onclick="closeResetModal()" style="background-color: #999;">تراجع</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">
+            <img src="logo.png" alt="شعار" style="height: 60px; vertical-align: middle;">
+        </div>
+        <div class="hamburger" onclick="toggleMenu()">
+            ☰
+        </div>
+        <div class="nav-links" id="nav-links">
+            <a href="#azkar">الأذكار</a>
+            <a href="#masbaha">المسبحة</a>
+            <a href="#duas">أدعية</a>
+            <a href="#hadith">أحاديث</a>
+            <a href="#tips">خطوات عملية</a>
+            <a href="#dilemmas">معضلات وردود</a>
+            <a href="#fiqh">فقه</a>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header id="home">
+        <!-- Logo Removed from here as requested -->
+
+        <div
+            style="background: rgba(255,255,255,0.1); padding: 3rem 2rem; border-radius: 30px; margin: 2rem auto; max-width: 900px; backdrop-filter: blur(5px); border: 1px solid rgba(255,255,255,0.15);">
+            <p class="hero-text">
+                وَاذْكُرْ رَبَّكَ فِي نَفْسِكَ تَضَرُّعًا وَخِيفَةً وَدُونَ الْجَهْرِ مِنَ الْقَوْلِ بِالْغُدُوِّ
+                وَالْآصَالِ وَلَا تَكُنْ مِنَ الْغَافِلِينَ
+            </p>
+        </div>
+        <div class="scroll-down">↓</div>
+    </header>
+
+    <!-- Prayer Times Section Removed -->
+
+    <!-- Masbaha Section -->
+    <section id="masbaha">
+        <div class="section-title">
+            <h2>السبحة الإلكترونية</h2>
+            <p style="color: #666; margin-top: 10px;">انقر داخل الدائرة أو على الزر للتسبيح</p>
+        </div>
+        <div class="masbaha-container">
+            <h3 class="quran-font" style="font-size: 2rem; margin-bottom: 2rem; color: var(--secondary-color);">
+                فَاذْكُرُونِي أَذْكُرْكُمْ</h3>
+
+            <div class="masbaha-ring" onclick="incrementCounter()">
+                <div class="counter-display" id="counter">0</div>
+                <div class="masbaha-label">تسبيحة</div>
+            </div>
+
+            <div style="display: flex; justify-content: center; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                <button class="masbaha-btn" onclick="incrementCounter()">سبحان الله</button>
+            </div>
+            <div style="margin-top: 2rem;">
+                <button class="masbaha-reset" onclick="resetCounter()">بدء من جديد</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Azkar Sections -->
+    <section id="azkar">
+        <div class="section-title">
+            <h2>حصن المسلم</h2>
+        </div>
+        <div class="card-grid">
+            <!-- Morning Azkar -->
+            <div class="card" onclick="openFromCard(this, 'أذكار الصباح')">
+                <div class="card-content quran-font" data-full-text='1. آية الكرسي: (اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ...) - (من قالها حين يصبح أجير من الجن حتى يمسي)
+2. المعوذات (الإخلاص، الفلق، الناس): (3 مرات) - (تكفيك من كل شيء)
+3. سيد الاستغفار: (اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ، خَلَقْتَنـي وَأَنا عَبْـدُك، وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت، أَعـوذُ بِكَ مِنْ شَـرِّ ما صَنَـعْت، أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفِـرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ).
+4. (اللّهُـمَّ بِكَ أَصْـبَحْنا وَبِكَ أَمْسَـينا، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ النُّـشُور).
+5. (أَصْبَـحْـنا وَأَصْبَـحَ المُـلكُ للهِ رَبِّ العـالَمـين، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ خَـيْرَ هـذا الـيَوْم، فَـتْحَهُ، وَنَصْـرَهُ، وَنـورَهُ وَبَـرَكَتَـهُ، وَهُـداهُ، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما فـيهِ وَشَـرِّ ما بَعْـدَه).
+6. (بسم الله الذي لا يضر مع اسمه شيء في الأرض ولا في السماء وهو السميع العليم) - (3 مرات).'>
+                    "أذكار الصباح كاملة - حصن المسلم في بداية يومه..."
+                </div>
+                <div class="card-meta">
+                    <span>أذكار الصباح</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'أذكار الصباح'); event.stopPropagation();">عرض الكل</button>
+                </div>
+            </div>
+
+            <!-- Evening Azkar -->
+            <div class="card" onclick="openFromCard(this, 'أذكار المساء')">
+                <div class="card-content quran-font" data-full-text='1. آية الكرسي: (اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ...)
+2. المعوذات (الإخلاص، الفلق، الناس): (3 مرات).
+3. سيد الاستغفار: (اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ...) .
+4. (اللّهُـمَّ بِكَ أَمْسَـينا وَبِكَ أَصْـبَحْنا، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ الْمَصِيرُ).
+5. (أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ...).
+6. (أعوذ بكلمات الله التامات من شر ما خلق) - (3 مرات).
+7. (يا حي يا قيوم برحمتك أستغيث أصلح لي شأني كله ولا تكلني إلى نفسي طرفة عين).'>
+                    "أذكار المساء كاملة - حفظ ورعاية من الله..."
+                </div>
+                <div class="card-meta">
+                    <span>أذكار المساء</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'أذكار المساء'); event.stopPropagation();">عرض الكل</button>
+                </div>
+            </div>
+
+            <!-- Ayat Al-Kursi -->
+            <div class="card" onclick="openFromCard(this, 'آية الكرسي')">
+                <div class="card-content quran-font"
+                    data-full-text='اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.
+
+فضلها:
+هي أعظم آية في كتاب الله، من قرأها دبر كل صلاة لم يمنعه من دخول الجنة إلا الموت، ومن قرأها حين يصبح وحين يمسي حفظه الله.'>
+                    "اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ..."
+                </div>
+                <div class="card-meta">
+                    <span>آية الكرسي</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'آية الكرسي'); event.stopPropagation();"> عرض الكل</button>
+                </div>
+            </div>
+        </div>
+        <!-- Expanded Azkar Grid Row 2 -->
+        <div class="card-grid" style="margin-top: 2rem;">
+            <!-- Sleep Azkar -->
+            <div class="card" onclick="openFromCard(this, 'أذكار النوم')">
+                <div class="card-content quran-font" data-full-text='1. آية الكرسي.
+2. خواتيم سورة البقرة: (آمن الرسول بما أنزل إليه من ربه...).
+3. (باسمك ربي وضعت جنبي وبك أرفعه، إن أمسكت نفسي فارحمها، وإن أرسلتها فاحفظها بما تحفظ به عبادك الصالحين).
+4. (اللهم قني عذابك يوم تبعث عبادك) - 3 مرات.
+5. (سبحان الله 33، الحمد لله 33، الله أكبر 34).
+6. سورة الملك (تنجي من عذاب القبر).'>
+                    "أذكار النوم - راحة وسكينة..."
+                </div>
+                <div class="card-meta">
+                    <span>أذكار النوم</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'أذكار النوم'); event.stopPropagation();">عرض الكل</button>
+                </div>
+            </div>
+
+            <!-- Post Prayer Azkar -->
+            <div class="card" onclick="openFromCard(this, 'أذكار ما بعد الصلاة')">
+                <div class="card-content quran-font" data-full-text='1. استغفر الله (3 مرات).
+2. اللهم أنت السلام ومنك السلام تباركت يا ذا الجلال والإكرام.
+3. لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير.
+4. آية الكرسي.
+5. المعوذات (مرة واحدة، و3 مرات بعد الفجر والمغرب).
+6. سبحان الله (33)، الحمد لله (33)، الله أكبر (33)، وتمام المائة: لا إله إلا الله وحده لا شريك له...'>
+                    "أذكار ما بعد الصلاة المفروضة..."
+                </div>
+                <div class="card-meta">
+                    <span>بعد الصلاة</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'أذكار ما بعد الصلاة'); event.stopPropagation();">عرض
+                        الكل</button>
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Duas Section -->
+    <section id="duas" style="background-color: var(--accent-color);">
+        <div class="section-title">
+            <h2>جوامع الدعاء النبوي</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-content quran-font" style="font-size: 1.4rem; text-align: center;">
+                    "اللهم إني أسألك الهدى والتقى والعفاف والغنى"
+                </div>
+                <div class="card-meta">
+                    <span>رواه مسلم</span>
+                    <button class="action-btn" onclick="copyText(this); event.stopPropagation();">نسخ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content quran-font" style="font-size: 1.4rem; text-align: center;">
+                    "يا مقلب القلوب ثبت قلبي على دينك"
+                </div>
+                <div class="card-meta">
+                    <span>رواه الترمذي</span>
+                    <button class="action-btn" onclick="copyText(this); event.stopPropagation();">نسخ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content quran-font" style="font-size: 1.4rem; text-align: center;">
+                    "اللهم إنك عفو تحب العفو فاعف عني"
+                </div>
+                <div class="card-meta">
+                    <span>وصية النبي لعائشة</span>
+                    <button class="action-btn" onclick="copyText(this); event.stopPropagation();">نسخ</button>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-content quran-font" style="font-size: 1.4rem; text-align: center;">
+                    "رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ"
+                </div>
+                <div class="card-meta">
+                    <span>من أكثر دعاء النبي</span>
+                    <button class="action-btn" onclick="copyText(this); event.stopPropagation();">نسخ</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Hadith Section -->
+    <section id="hadith">
+        <div class="section-title">
+            <h2>من مشكاة النبوة</h2>
+        </div>
+        <div class="card-grid">
+            <div class="card" onclick="openFromCard(this, 'فضل العلم')">
+                <div class="card-content quran-font" data-full-text='قال رسول الله ﷺ: "من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة، وإن الملائكة لتضع أجنحتها لطالب العلم رضاً بما يصنع، وإن العالم ليستغفر له من في السماوات ومن في الأرض حتى الحيتان في الماء، وفضل العالم على العابد كفضل القمر على سائر الكواكب، وإن العلماء ورثة الأنبياء، وإن الأنبياء لم يورثوا ديناراً ولا درهماً إنما ورثوا العلم، فمن أخذه أخذ بحظ وافر".
+
+ كيف أطبقه في حياتي؟
+1. خصص وقتاً يومياً لقراءة شيء نافع.
+2. احضر مجالس العلم ولو عبر الإنترنت.
+3. علم غيرك ما تعلمته، فزكاة العلم نشره.'>
+                    قال رسول الله ﷺ: "من سلك طريقاً يلتمس فيه علماً سهل الله له به طريقاً إلى الجنة"
+                </div>
+                <div class="card-meta">
+                    <span>فضل العلم</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'فضل العلم'); event.stopPropagation();">اقرأ الحديث</button>
+                </div>
+            </div>
+            <div class="card" onclick="openFromCard(this, 'فضل التوبة')">
+                <div class="card-content quran-font" data-full-text='قال رسول الله ﷺ: "لَلَّهُ أَشَدُّ فَرَحًا بِتَوْبَةِ عَبْدِهِ حِينَ يَتُوبُ إِلَيْهِ مِنْ أَحَدِكُمْ كَانَ عَلَى رَاحِلَتِهِ بِأَرْضِ فَلاَةٍ، فَانْفَلَتَتْ مِنْهُ وَعَلَيْهَا طَعَامُهُ وَشَرَابُهُ، فَأَيِسَ مِنْهَا، فَأَتَى شَجَرَةً، فَاضْطَجَعَ فِي ظِلِّهَا، قَدْ أَيِسَ مِنْ رَاحِلَتِهِ، فَبَيْنَا هُوَ كَذَلِكَ إِذَا هُوَ بِهَا، قَائِمَةً عِنْدَهُ، فَأَخَذَ بِخِطَامِهَا، ثُمَّ قَالَ مِنْ شِدَّةِ الْفَرَحِ: اللَّهُمَّ أَنْتَ عَبْدِي وَأَنَا رَبُّكَ، أَخْطَأَ مِنْ شِدَّةِ الْفَرَحِ".
+
+ كيف أطبقه في حياتي؟
+1. استشعر فرح الله بتوبتك ولا تيأس.
+2. إذا أذنبت، توضأ وصل ركعتين واستغفر.
+3. اجعل التوبة عادة يومية قبل النوم.'>
+                    قال رسول الله ﷺ: "لله أشد فرحاً بتوبة عبده حين يتوب إليه من أحدكم كان على راحلته بأرض فلاة..."
+                </div>
+                <div class="card-meta">
+                    <span>فضل التوبة</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'فضل التوبة'); event.stopPropagation();">اقرأ الحديث</button>
+                </div>
+            </div>
+            <div class="card" onclick="openFromCard(this, 'تهذيب النفس')">
+                <div class="card-content quran-font" data-full-text='قال رسول الله ﷺ: "إنما بعثت لأتمم مكارم الأخلاق".
+وعن أبي هريرة قال: سئل رسول الله ﷺ عن أكثر ما يدخل الناس الجنة؟ فقال: "تقوى الله وحسن الخلق".
+
+ كيف أطبقه في حياتي؟
+1. اضبط اعصابك عند الغضب وتذكر أجر الكاظمين الغيظ.
+2. الكلمة الطيبة صدقة، فجمل لسانك.
+3. عامل الناس كما تحب أن يعاملوك.'>
+                    قال رسول الله ﷺ: "إنما بعثت لأتمم مكارم الأخلاق"
+                </div>
+                <div class="card-meta">
+                    <span>تهذيب النفس</span>
+                    <button class="action-btn"
+                        onclick="openFromButton(this, 'تهذيب النفس'); event.stopPropagation();">اقرأ الحديث</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section (Nasa'ih) -->
+    <section id="tips" style="background-color: var(--accent-color);">
+        <div class="section-title">
+            <h2>خطوات عملية للقرب من الله</h2>
+
+        </div>
+        <div style="max-width: 900px; margin: 0 auto; display:grid; gap:1.5rem;">
+
+            <div class="card" style="cursor:default;">
+                <div class="card-content">
+                    <h3 class="quran-font" style="color:var(--primary-color); margin-bottom:1rem;">1. كيف أخشع في صلاتي؟
+                    </h3>
+                    <div style="font-size:1.1rem; line-height:2; color:#555;">
+                        <p><strong>أولاً: الاستعداد المبكر:</strong> لا تأتِ للصلاة وأنت تجري، بل توضأ بتمهل وردد خلف
+                            المؤذن.</p>
+                        <p><strong>ثانياً: تفريغ القلب:</strong> قبل التكبير، قف ثوانٍ واسأل نفسك: "بين يدي من سأقف؟".
+                        </p>
+                        <p><strong>ثالثاً: التدبر:</strong> لا تقرأ الفاتحة كأنها عادة. توقف عند كل آية واستشعر معناها.
+                        </p>
+                        <p><strong>رابعاً: صلاة المودع:</strong> صلِّ وكأنها آخر صلاة لك في الدنيا، هل ستسرح فيها؟</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card" style="cursor:default;">
+                <div class="card-content">
+                    <h3 class="quran-font" style="color:var(--primary-color); margin-bottom:1rem;">2. الثبات في زمن
+                        الفتن</h3>
+                    <div style="font-size:1.1rem; line-height:2; color:#555;">
+                        <p>• <strong>لا تنقطع عن القرآن:</strong> خصص وِردًا يوميًا ولو صفحة، فالقرآن مصدر التثبيت.</p>
+                        <p>• <strong>الصحبة الصالحة:</strong> ابحث عن صديق يذكرك إذا نسيت، ويعينك إذا ذكرت.</p>
+                        <p>• <strong>الدعاء:</strong> "يا مقلب القلوب ثبت قلبي على دينك" كان أكثر دعاء النبي ﷺ.</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Dilemmas Section (Mu'dilaat) -->
+    <section id="dilemmas">
+        <div class="section-title">
+            <h2>الرد على البعض من المعضلات</h2>
+        </div>
+        <div style="max-width: 800px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question">
+                    هنالك سوال شائع من قبل البعض الا وهو لماذا يوجد شر ومعاناة في العالم إذا كان الله رحيماً؟
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>يمكن الاجابة عن هذا السوال من عدة وجوه مثل:</p>
+                    <ol style="margin-right:20px; margin-top:10px;">
+                        <li><strong>الدنيا دار ابتلاء لا دار جزاء:</strong> لو كانت الدنيا بلا كدر لكانت هي الجنة، والله
+                            خلقنا لنُبتلى (لنبلونكم بالشر والخير فتنة).</li>
+                        <li><strong>الشر يُظهر الخير:</strong> لولا المرض ما عرفنا قيمة الصحة، ولولا الظلم ما سعينا
+                            للعدل.</li>
+                        <li><strong>حرية الإختيار:</strong> الله أعطى البشر حرية، فمنهم من يختار الظلم، وهذا ثمن الحرية،
+                            وسيحاسب الجميع في الآخرة.</li>
+                        <li><strong>العوض الأخروي:</strong> كل دمعة أو ألم في الدنيا له عوض عظيم في الآخرة يُنسي الإنسان
+                            كل شقاء مر به.</li>
+                    </ol>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    هل يتعارض العلم الحديث مع الدين؟
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>لا، لا يوجد تعارض حقيقي بين "صريح" العلم و"صحيح" الدين.</p>
+                    <p>العلم يبحث في "كيف" يعمل الكون (الأسباب)، والدين يخبرنا "من" خلق الكون و"لماذا" (الغاية).</p>
+                    <p>القرآن حث على العلم والنظر في الكون: "قل سيروا في الأرض فانظروا كيف بدأ الخلق".</p>
+                    <p>ما يظهر من تعارض يكون إما لأن النظرية العلمية لم تثبت بعد (مجرد فرضية)، أو الفهم للنص الديني
+                        خاطئ.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">
+                    لماذا ندعو ولا يستجاب لنا أحياناً؟
+                    <span class="faq-icon">▼</span>
+                </div>
+                <div class="faq-answer">
+                    <p>الله وعد بالإجابة، لكن الإجابة تأتي في صور ثلاث كما أخبرنا النبي ﷺ:</p>
+                    <ol style="margin-right:20px; margin-top:10px;">
+                        <li>إما أن يعجلها له في الدنيا.</li>
+                        <li>وإما أن يدخرها له في الآخرة (وهي الأعظم أجراً).</li>
+                        <li>وإما أن يصرف عنه من السوء مثلها.</li>
+                    </ol>
+                    <p>قد يكون تأخير الإجابة خيراً لك لأن الله يعلم الوقت الأنسب، أو لأنك لم تأخذ بالأسباب، فثق بحكمة
+                        الله.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    </section>
+
+    <!-- Fiqh Section Expanded -->
+    <section id="fiqh">
+        <div class="section-title">
+            <h2>بعض من التفاصيل والتنبيهات الدينية الفقهية </h2>
+        </div>
+        <div class="card-grid">
+            <div class="card" style="border-right: 5px solid var(--primary-color);">
+                <div class="card-content quran-font">
+                    <h3 style="color:var(--primary-color); margin-bottom:10px;">الطمأنينة في الصلاة</h3>
+                    <p>هي ركن لا تصح الصلاة بدونه. احذر من "نقر الغراب"، واعطِ كل ركن حقه (الركوع، السجود، الاعتدال) حتى
+                        تسكن مفاصلك في مكانها.</p>
+                </div>
+            </div>
+            <div class="card" style="border-right: 5px solid var(--secondary-color);">
+                <div class="card-content quran-font">
+                    <h3 style="color:var(--secondary-color); margin-bottom:10px;">خشوع القلب</h3>
+                    <p>حاول أن تستحضر عظمة الله وكأنك تراه. تدبر الآيات التي تقرؤها، فليس للمرء من صلاته إلا ما عقل
+                        منها. الخشوع روح الصلاة.</p>
+                </div>
+            </div>
+            <div class="card" style="border-right: 5px solid #d32f2f;">
+                <div class="card-content quran-font">
+                    <h3 style="color:#d32f2f; margin-bottom:10px;">أخطاء شائعة</h3>
+                    <ul style="padding-right: 20px;">
+                        <li>مسابقة الإمام في الجماعة (مُبطلة للصلاة).</li>
+                        <li>رفع البصر إلى السماء في الصلاة.</li>
+                        <li>عدم إسباغ الوضوء (مثل ترك العقب جافاً).</li>
+                        <li>النقرات السريعة في الدعاء.</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="card" style="border-right: 5px solid var(--primary-color);">
+                <div class="card-content quran-font">
+                    <h3 style="color:var(--primary-color); margin-bottom:10px;">سنن مهجورة</h3>
+                    <ul style="padding-right: 20px;">
+                        <li>السواك عند كل صلاة.</li>
+                        <li>صلاة الضحى (صدقة عن المفاصل).</li>
+                        <li>قراءة آية الكرسي دبر كل صلاة مكتوبة.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p style="margin-bottom: 15px;">أسأل الله العظيم أن ينفعنا بهذا العمل، وأن يجعله خالصاً لوجهه الكريم.</p>
+        <p style="font-weight: bold; font-family: 'Tajawal'; color: var(--secondary-color);">Built by Omar Al-Sharif</p>
+        <p style="font-size: 0.8rem; margin-top: 10px; opacity: 0.8;">2025/12/14</p>
+    </footer>
+
+    <script>
+        // Page Loader
+        window.addEventListener('load', () => {
+            const loader = document.getElementById('loader');
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                    setTimeout(showModal, 500);
+                }, 500);
+            }, 1000);
+        });
+
+        // Welcome Modal Functions
+        function showModal() {
+            const modal = document.getElementById('welcomeModal');
+            modal.classList.add('modal-active');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('welcomeModal');
+            modal.classList.remove('modal-active');
+        }
+
+        // --- Simplified Modal Logic (No External Data Object) ---
+
+        // Helper to open modal from Button click
+        function openFromButton(btn, title) {
+            const card = btn.closest('.card');
+            const contentDiv = card.querySelector('.card-content');
+            const fullText = contentDiv.getAttribute('data-full-text');
+
+            openAzkarModal(title, fullText);
+        }
+
+        // Helper to open modal from Card click
+        function openFromCard(card, title) {
+            const contentDiv = card.querySelector('.card-content');
+            const fullText = contentDiv.getAttribute('data-full-text');
+            openAzkarModal(title, fullText);
+        }
+
+        function openAzkarModal(title, text) {
+            const modal = document.getElementById('azkarModal');
+            document.getElementById('azkarModalTitle').textContent = title;
+            document.getElementById('azkarModalContent').textContent = text;
+            modal.classList.add('modal-active');
+        }
+
+        function closeAzkarModal() {
+            const modal = document.getElementById('azkarModal');
+            modal.classList.remove('modal-active');
+        }
+
+        // Copy Text Function
+        function copyText(btn) {
+            const card = btn.closest('.card');
+            const contentDiv = card.querySelector('.card-content');
+            const text = contentDiv.getAttribute('data-full-text') || contentDiv.innerText;
+
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = btn.innerHTML;
+                btn.innerHTML = '✅';
+                setTimeout(() => {
+                    btn.innerHTML = originalHTML;
+                }, 2000);
+            });
+        }
+
+        // FAQ Accordion
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+
+                // Close other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+
+                item.classList.toggle('active');
+            });
+        });
+
+        // Smooth Scroll for Nav Links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Close modals on clicking outside
+        window.onclick = function (event) {
+            const welcomeModal = document.getElementById('welcomeModal');
+            const azkarModal = document.getElementById('azkarModal');
+            const resetModal = document.getElementById('resetModal');
+
+            if (event.target == welcomeModal) {
+                closeModal();
+            }
+            if (event.target == azkarModal) {
+                closeAzkarModal();
+            }
+            if (event.target == resetModal) {
+                closeResetModal();
+            }
+        }
+
+        // --- Dark Mode Logic REMOVED ---
+        // The user requested to remove the dark mode button and functionality.
+        // Default theme is now the Premium Light/Gold theme.
+        localStorage.removeItem('theme');
+        document.documentElement.removeAttribute('data-theme');
+
+        // --- Masbaha Logic ---
+        let count = parseInt(localStorage.getItem('masbahaCount')) || 0;
+        const counterDisplay = document.getElementById('counter');
+        if (counterDisplay) {
+            counterDisplay.innerText = count;
+        }
+
+        function incrementCounter() {
+            count++;
+            if (counterDisplay) counterDisplay.innerText = count;
+            localStorage.setItem('masbahaCount', count);
+
+            // Haptic feedback if available (mobile)
+            if (navigator.vibrate) {
+                navigator.vibrate(50);
+            }
+        }
+
+        function resetCounter() {
+            showResetModal(); // Custom modal instead of confirm()
+        }
+
+        // --- Custom Reset Modal Logic ---
+        function showResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.add('modal-active');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('resetModal');
+            modal.classList.remove('modal-active');
+        }
+
+        function confirmReset() {
+            count = 0;
+            if (counterDisplay) counterDisplay.innerText = count;
+            localStorage.setItem('masbahaCount', count);
+            closeResetModal();
+        }
+
+        // --- Mobile Menu Logic ---
+        function toggleMenu() {
+            const navLinks = document.getElementById('nav-links');
+            navLinks.classList.toggle('active');
+        }
+
+        // --- Prayer Times Removed - Logic Deleted ---
+
+        // Function Deleted
+
+        // Initialize Prayer Times on Load
+        // removed initialization for prayer times
+    </script>
+</body>
+
+</html>
